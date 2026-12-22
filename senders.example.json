@@ -1,0 +1,122 @@
+{
+  "_comment": "Example only. Copy this file to senders.json and replace the fake senders with your own. senders.json is gitignored.",
+  "batch1": {
+    "groups": [
+      {
+        "name": "Example Newsletter",
+        "rules": [
+          {
+            "addressContains": "news@example.com"
+          }
+        ]
+      },
+      {
+        "name": "Example Shop",
+        "rules": [
+          {
+            "addressContains": "deals.example.org"
+          },
+          {
+            "addressContains": "shared-sender.example.net",
+            "nameMatchesUnless": "(?i)example shop"
+          }
+        ],
+        "skipIfSubjectMatches": "(?i)^\\s*(re:|auto-reply)"
+      },
+      {
+        "name": "Example Club",
+        "rules": [
+          {
+            "addressContains": "club@example.com"
+          }
+        ],
+        "skipUnlessSubjectMatches": "(?i)(monthly update|event)"
+      }
+    ]
+  },
+  "batch2": {
+    "groups": [
+      {
+        "name": "Example Store Promos",
+        "rules": [
+          {
+            "addressContains": "promo.store.example.com"
+          }
+        ]
+      },
+      {
+        "name": "Example Rewards",
+        "rules": [
+          {
+            "addressContains": "rewards@example.com"
+          }
+        ]
+      }
+    ],
+    "extraRules": [
+      {
+        "group": "Example Rewards",
+        "addressContainsAny": [
+          "reviews.example.net",
+          "loyalty.example.net"
+        ],
+        "nameMatches": "(?i)example rewards"
+      }
+    ],
+    "countAddressMatches": "(?i)orders\\.store\\.example\\.com",
+    "countLabel": "homeDepotOrderReceiptsInInbox"
+  },
+  "batch3": {
+    "groups": [
+      {
+        "name": "Example Events"
+      },
+      {
+        "name": "Example Surveys"
+      },
+      {
+        "name": "Example Community"
+      }
+    ],
+    "rules": [
+      {
+        "group": "Example Events",
+        "anyOf": [
+          {
+            "addressContainsAll": [
+              "events@example.com"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Example Surveys",
+        "anyOf": [
+          {
+            "addressContainsAll": [
+              "survey.example.net"
+            ],
+            "nameContainsAll": [
+              "example surveys"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Example Community",
+        "anyOf": [
+          {
+            "nameContainsAll": [
+              "example community"
+            ]
+          },
+          {
+            "addressContainsAll": [
+              "community.example.org"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
