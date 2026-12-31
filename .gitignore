@@ -1,0 +1,83 @@
+# Data files and exports (never commit real data)
+data/
+exports/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.json
+!package.json
+!package-lock.json
+!manifest.json
+!*.example.json
+*.jsonl
+*.ndjson
+*.parquet
+*.db
+*.sqlite
+*.pdf
+*.msg
+*.eml
+*.docx
+*.doc
+
+# Local config and secrets
+config.json
+senders.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credential*
+private/
+
+# Output, logs, backups
+output/
+out/
+logs/
+*.log
+*.bak
+*.bak*
+backup*/
+screenshots/
+shots/
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+bin/
+obj/
+
+# Images, media, fonts (screenshots and licensed fonts stay out)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.otf
+*.ttf
+*.woff
+*.woff2
+*.zip
+
+# Browser profiles and OS clutter
+profiles/
+chrome-profile/
+.DS_Store
+Thumbs.db
+
+# Outlook run results (lists of senders, subjects and message ids)
+*_raw.json
+batch*_dryrun.json
+batch*_move.json
+batch*_verify.json
+*_ids.txt
